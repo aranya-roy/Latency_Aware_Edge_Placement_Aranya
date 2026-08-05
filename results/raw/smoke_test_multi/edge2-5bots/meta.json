@@ -1,0 +1,15 @@
+{
+  "tag": "smoke_test_multi",
+  "target": "edge2",
+  "target_ip": "10.0.3.2",
+  "bots": 5,
+  "players_held": 5,
+  "idle_seconds": 5,
+  "duration_seconds": 15,
+  "bots_start_ms": 1785952311024,
+  "steady_start_ms": 1785952323303,
+  "steady_end_ms": 1785952339091,
+  "cpu_max": "50000 100000",
+  "cpuset": "2-3",
+  "netem_delay": "delay 2.5ms"
+}

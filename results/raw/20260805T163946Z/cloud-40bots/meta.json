@@ -1,0 +1,15 @@
+{
+  "tag": "20260805T163946Z",
+  "target": "cloud",
+  "target_ip": "10.0.2.2",
+  "bots": 40,
+  "players_held": 40,
+  "idle_seconds": 20,
+  "duration_seconds": 120,
+  "bots_start_ms": 1785950198930,
+  "steady_start_ms": 1785950229324,
+  "steady_end_ms": 1785950349972,
+  "cpu_max": "400000 100000",
+  "cpuset": "2-7",
+  "netem_delay": "delay 20ms"
+}

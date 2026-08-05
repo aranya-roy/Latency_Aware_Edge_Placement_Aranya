@@ -27,7 +27,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 REPO="$(cd .. && pwd)"
 
-TARGETS=edge,cloud
+TARGETS=edge,edge2,edge3,cloud
 LOADS=1,5,10,20,30,40
 DURATION=120
 IDLE=20
@@ -47,7 +47,7 @@ while [ $# -gt 0 ]; do
 done
 
 CLIENT=clab-edgegame-client
-ip_of() { case "$1" in edge) echo 10.0.1.2;; cloud) echo 10.0.2.2;; *) echo "unknown target $1" >&2; exit 2;; esac; }
+ip_of() { case "$1" in edge) echo 10.0.1.2;; edge2) echo 10.0.3.2;; edge3) echo 10.0.4.2;; cloud) echo 10.0.2.2;; *) echo "unknown target $1" >&2; exit 2;; esac; }
 
 OUTDIR="$REPO/results/raw/$TAG"          # final home, on the host
 CONTAINER_OUT="/out/$TAG"                # same place as seen from the client
@@ -183,6 +183,7 @@ for target in ${TARGETS//,/ }; do
 EOF
     KICKS=$(grep -c ',kicked' "$HOST_CELL/bot.csv" 2>/dev/null) || KICKS=0
     echo "    held $HELD players, $KICKS kicks, $(grep -c ',rtt,' "$HOST_CELL/bot.csv" 2>/dev/null || true) rtt samples"
+    python3 "$REPO/controller/summarize.py" "$REPO/topology/out/$TAG" "$TARGETS" 2>/dev/null || true
   done
 done
 
@@ -192,3 +193,4 @@ cp -a "$REPO/topology/out/$TAG" "$OUTDIR"
 echo
 echo "raw streams written to $OUTDIR"
 find "$OUTDIR" -type f | sort | sed 's|^|  |'
+python3 "$REPO/controller/summarize.py" "$OUTDIR" "$TARGETS" 2>/dev/null || true

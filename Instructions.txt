@@ -1,0 +1,6 @@
+./rebuild_seed.sh
+cd topology
+./up.sh
+cd ..
+cd controller
+./collect.sh

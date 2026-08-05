@@ -1,0 +1,6 @@
+PING 10.0.1.2 (10.0.1.2) 56(84) bytes of data.
+[1785952174.437571] 64 bytes from 10.0.1.2: icmp_seq=1 ttl=64 time=5.12 ms
+[1785952175.438847] 64 bytes from 10.0.1.2: icmp_seq=2 ttl=64 time=5.11 ms
+[1785952176.440131] 64 bytes from 10.0.1.2: icmp_seq=3 ttl=64 time=5.14 ms
+[1785952177.441419] 64 bytes from 10.0.1.2: icmp_seq=4 ttl=64 time=5.16 ms
+[1785952178.442725] 64 bytes from 10.0.1.2: icmp_seq=5 ttl=64 time=5.15 ms

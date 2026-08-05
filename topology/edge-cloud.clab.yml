@@ -22,7 +22,7 @@ topology:
     client:
       kind: linux
       image: edgegame-client:1        # built by up.sh from Dockerfile.client
-      cpu-set: "8-23"
+      cpu-set: "12-21"
       cmd: sleep infinity
       binds:
         - ../bots:/bots            # bot.js, probe.js and node_modules
@@ -32,8 +32,12 @@ topology:
         - ip link set eth1 up
         - ip addr add 10.0.2.1/30 dev eth2
         - ip link set eth2 up
+        - ip addr add 10.0.3.1/30 dev eth3
+        - ip link set eth3 up
+        - ip addr add 10.0.4.1/30 dev eth4
+        - ip link set eth4 up
 
-    # ---- edge node ------------------------------------------------------
+    # ---- edge node 1 ----------------------------------------------------
     # Deliberately small. Edge sites are cheap, power- and space-constrained
     # boxes; 0.5 CPU is the whole premise of the experiment, not a tuning knob
     # discovered from the data.
@@ -55,6 +59,44 @@ topology:
         - ip addr add 10.0.1.2/30 dev eth1
         - ip link set eth1 up
 
+    # ---- edge node 2 ----------------------------------------------------
+    edge2:
+      kind: linux
+      image: itzg/minecraft-server
+      cpu: 0.5
+      cpu-set: "2-3"
+      memory: 2G
+      binds:
+        - ./nodes/edge2:/data
+      env:
+        EULA: "TRUE"
+        ONLINE_MODE: "FALSE"
+        TYPE: CUSTOM
+        CUSTOM_SERVER: /data/paper-1.21.4-232.jar
+        MEMORY: 1G
+      exec:
+        - ip addr add 10.0.3.2/30 dev eth1
+        - ip link set eth1 up
+
+    # ---- edge node 3 ----------------------------------------------------
+    edge3:
+      kind: linux
+      image: itzg/minecraft-server
+      cpu: 0.5
+      cpu-set: "4-5"
+      memory: 2G
+      binds:
+        - ./nodes/edge3:/data
+      env:
+        EULA: "TRUE"
+        ONLINE_MODE: "FALSE"
+        TYPE: CUSTOM
+        CUSTOM_SERVER: /data/paper-1.21.4-232.jar
+        MEMORY: 1G
+      exec:
+        - ip addr add 10.0.4.2/30 dev eth1
+        - ip link set eth1 up
+
     # ---- cloud node -----------------------------------------------------
     # Deliberately large. A regional datacentre has compute to spare; what it
     # does not have is proximity, which netem supplies as extra delay.
@@ -62,7 +104,7 @@ topology:
       kind: linux
       image: itzg/minecraft-server
       cpu: 4
-      cpu-set: "2-7"
+      cpu-set: "6-11"
       memory: 4G
       binds:
         - ./nodes/cloud:/data
@@ -79,3 +121,5 @@ topology:
   links:
     - endpoints: ["client:eth1", "edge:eth1"]
     - endpoints: ["client:eth2", "cloud:eth1"]
+    - endpoints: ["client:eth3", "edge2:eth1"]
+    - endpoints: ["client:eth4", "edge3:eth1"]

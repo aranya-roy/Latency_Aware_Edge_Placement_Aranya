@@ -23,7 +23,7 @@ if ! docker volume inspect "$GOLDEN" >/dev/null 2>&1; then
   exit 1
 fi
 
-for node in edge cloud; do
+for node in edge cloud edge2 edge3; do
   echo "==> building nodes/$node from volume $GOLDEN"
   rm -rf "nodes/$node"
   mkdir -p "nodes/$node"
@@ -42,4 +42,4 @@ done
 
 mkdir -p out
 echo "==> done"
-du -sh nodes/edge nodes/cloud
+du -sh nodes/*

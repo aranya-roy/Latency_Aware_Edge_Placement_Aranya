@@ -1,0 +1,15 @@
+{
+  "tag": "20260805T174558Z",
+  "target": "edge",
+  "target_ip": "10.0.1.2",
+  "bots": 30,
+  "players_held": 30,
+  "idle_seconds": 20,
+  "duration_seconds": 120,
+  "bots_start_ms": 1785952811608,
+  "steady_start_ms": 1785952837011,
+  "steady_end_ms": 1785952957539,
+  "cpu_max": "50000 100000",
+  "cpuset": "0-1",
+  "netem_delay": "delay 2.5ms"
+}

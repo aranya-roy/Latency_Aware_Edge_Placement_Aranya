@@ -1,0 +1,5 @@
+epoch_ms,players,cpu_percent,mem_usage,mspt_raw,tps_raw
+1785952175506,0,6.07,1.058GiB / 1.863GiB,"Server tick times (avg/min/max) from last 5s; 10s; 1m:◴ 0.9/0.4/22.2; 0.9/0.4/22.2; 6.1/0.4/307.5","TPS from last 1m; 5m; 15m: 20.0; 19.52; 19.84"
+1785952184083,0,6.44,1.059GiB / 1.863GiB,"Server tick times (avg/min/max) from last 5s; 10s; 1m:◴ 3.3/0.5/111.6; 2.1/0.4/111.6; 3.7/0.4/307.5","TPS from last 1m; 5m; 15m: 20.0; 19.52; 19.84"
+1785952192558,0,38.52,1.065GiB / 1.863GiB,"Server tick times (avg/min/max) from last 5s; 10s; 1m:◴ 0.7/0.3/1.2; 0.7/0.3/1.7; 1.5/0.3/118.0","TPS from last 1m; 5m; 15m: 20.0; 19.52; 19.84"
+1785952201215,0,3.41,1.065GiB / 1.863GiB,"Server tick times (avg/min/max) from last 5s; 10s; 1m:◴ 0.7/0.4/1.9; 0.7/0.4/3.8; 1.0/0.3/111.6","TPS from last 1m; 5m; 15m: 20.0; 19.52; 19.84"

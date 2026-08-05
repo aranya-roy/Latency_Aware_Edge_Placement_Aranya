@@ -30,9 +30,13 @@ set_delay() {  # node interface delay
   containerlab tools netem set -n "$1" -i "$2" --delay "$3" >/dev/null
 }
 
-echo "==> edge path: target ${EDGE_RTT_MS} ms RTT ($EDGE_HALF each direction)"
+echo "==> edge paths: target ${EDGE_RTT_MS} ms RTT ($EDGE_HALF each direction)"
 set_delay clab-edgegame-client eth1 "$EDGE_HALF"
 set_delay clab-edgegame-edge   eth1 "$EDGE_HALF"
+set_delay clab-edgegame-client eth3 "$EDGE_HALF"
+set_delay clab-edgegame-edge2  eth1 "$EDGE_HALF"
+set_delay clab-edgegame-client eth4 "$EDGE_HALF"
+set_delay clab-edgegame-edge3  eth1 "$EDGE_HALF"
 
 echo "==> cloud path: target ${CLOUD_RTT_MS} ms RTT ($CLOUD_HALF each direction)"
 set_delay clab-edgegame-client eth2 "$CLOUD_HALF"

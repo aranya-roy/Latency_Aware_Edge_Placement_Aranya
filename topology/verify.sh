@@ -18,7 +18,7 @@ ok()   { printf '  \033[32mok\033[0m   %s\n' "$1"; }
 bad()  { printf '  \033[31mFAIL\033[0m %s\n' "$1"; FAIL=1; }
 
 echo "== containers"
-for n in client edge cloud; do
+for n in client edge edge2 edge3 cloud; do
   s=$(docker inspect -f '{{.State.Status}}' "clab-edgegame-$n" 2>/dev/null || echo missing)
   [ "$s" = running ] && ok "clab-edgegame-$n running" || bad "clab-edgegame-$n is '$s'"
 done
@@ -39,10 +39,12 @@ check_cpu() { # node expected-cpu-max
                   || bad "$1 cpu.max='$v' (expected '$2') cpuset=${c:-<none>}"
 }
 check_cpu edge  "50000 100000"
+check_cpu edge2 "50000 100000"
+check_cpu edge3 "50000 100000"
 check_cpu cloud "400000 100000"
 
 echo "== data-plane addressing"
-for spec in "client eth1 10.0.1.1" "client eth2 10.0.2.1" "edge eth1 10.0.1.2" "cloud eth1 10.0.2.2"; do
+for spec in "client eth1 10.0.1.1" "client eth2 10.0.2.1" "client eth3 10.0.3.1" "client eth4 10.0.4.1" "edge eth1 10.0.1.2" "cloud eth1 10.0.2.2" "edge2 eth1 10.0.3.2" "edge3 eth1 10.0.4.2"; do
   set -- $spec
   if docker exec "clab-edgegame-$1" ip -4 addr show "$2" 2>/dev/null | grep -q "$3"; then
     ok "$1 $2 = $3"
@@ -52,7 +54,7 @@ for spec in "client eth1 10.0.1.1" "client eth2 10.0.2.1" "edge eth1 10.0.1.2" "
 done
 
 echo "== netem qdiscs"
-for spec in "client eth1" "client eth2" "edge eth1" "cloud eth1"; do
+for spec in "client eth1" "client eth2" "client eth3" "client eth4" "edge eth1" "cloud eth1" "edge2 eth1" "edge3 eth1"; do
   set -- $spec
   q=$(docker exec "clab-edgegame-$1" tc qdisc show dev "$2" 2>/dev/null | grep -o 'delay [^ ]*' | head -1)
   [ -n "$q" ] && ok "$1 $2 $q" || bad "$1 $2 has no netem delay"
@@ -60,7 +62,7 @@ done
 
 echo "== measured RTT (this is the number that goes in the write-up)"
 # Configured delay is an intention; what the kernel delivers is the fact.
-for spec in "10.0.1.2 edge" "10.0.2.2 cloud"; do
+for spec in "10.0.1.2 edge" "10.0.3.2 edge2" "10.0.4.2 edge3" "10.0.2.2 cloud"; do
   set -- $spec
   out=$(docker exec clab-edgegame-client ping -c 20 -i 0.2 -q "$1" 2>/dev/null | tail -2)
   rtt=$(echo "$out" | grep -o 'min/avg/[^ ]* = [^ ]*' | awk '{print $3}')
@@ -70,7 +72,7 @@ for spec in "10.0.1.2 edge" "10.0.2.2 cloud"; do
 done
 
 echo "== game servers"
-for n in edge cloud; do
+for n in edge edge2 edge3 cloud; do
   if docker exec "clab-edgegame-$n" mc-monitor status --host 127.0.0.1 >/dev/null 2>&1; then
     online=$(docker exec "clab-edgegame-$n" rcon-cli list 2>/dev/null | tr -d '\r')
     ok "$n accepting connections | $online"
